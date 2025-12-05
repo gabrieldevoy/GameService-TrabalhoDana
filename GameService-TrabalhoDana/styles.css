@@ -1,0 +1,221 @@
+:root {
+    --bg: #07101b;
+    --card: #0f1720;
+    --accent1: #00e5ff;
+    --accent2: #7c4dff;
+    --muted: #9fb3c8
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Inter, Segoe UI, Roboto, Arial;
+    color: var(--muted)
+}
+
+body {
+    background: linear-gradient(180deg, #020512 0%, #07101b 100%);
+    margin: 0;
+    padding: 12px
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.04));
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6)
+}
+
+.logo {
+    width: 140px;
+    height: 72px;
+    border-radius: 8px;
+    background: #081523;
+    padding: 6px
+}
+
+.main-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    gap: 8px
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer
+}
+
+.nav-btn.active {
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: #041022;
+    font-weight: 700;
+    border: none
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(2, 6, 23, 0.6)
+}
+
+.section {
+    padding: 12px
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+
+.field input,
+.field select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: #081523;
+    color: #e6f7ff
+}
+
+button {
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #041022;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(124, 77, 255, 0.12)
+}
+
+.cardsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 8px
+}
+
+.card {
+    background: #081523;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #0b1b26
+}
+
+.card .meta {
+    padding: 8px
+}
+
+.card .meta h3 {
+    margin: 0;
+    font-size: 14px;
+    color: #e6f7ff
+}
+
+.resultsTable {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    margin-top: 8px
+}
+
+.resultsTable thead th {
+    padding: 10px;
+    text-align: left;
+    color: var(--accent1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04)
+}
+
+.resultsTable tbody td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    color: #dbeffd
+}
+
+.timing {
+    margin-top: 6px;
+    color: var(--muted);
+    font-weight: 700
+}
+
+.stats {
+    margin-top: 6px;
+    color: var(--muted)
+}
+
+.log {
+    margin-top: 6px;
+    max-height: 200px;
+    overflow: auto;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+    padding: 8px;
+    border-radius: 8px;
+    color: #9fcfff;
+    font-size: 12px
+}
+
+.catalogContainer {
+    margin-top: 10px;
+    max-height: 600px;
+    overflow: auto;
+    background: rgba(255, 255, 255, 0.01);
+    padding: 8px;
+    border-radius: 8px
+}
+
+.section-desc {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 10px;
+    border-radius: 8px;
+    margin: 8px 0;
+    color: #dbeffd
+}
+
+.timing-table {
+    display: block;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 8px;
+    border-radius: 8px;
+    margin-top: 6px
+}
+
+.timing-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 6px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.02)
+}
+
+.timing-row:last-child {
+    border-bottom: none
+}
+
+.timing-label {
+    font-weight: 700;
+    color: var(--accent1);
+    margin-right: 12px
+}
+
+.timing-value {
+    color: #dbeffd
+}

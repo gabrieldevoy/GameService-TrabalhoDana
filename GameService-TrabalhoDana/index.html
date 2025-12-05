@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GameService — Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <img src="../assets/covers/GameService.png" alt="GameService Logo" class="logo" />
+    <nav class="main-nav">
+      <button class="nav-btn active" data-section="home">Início</button>
+      <button class="nav-btn" data-section="seq">Busca Sequencial</button>
+      <button class="nav-btn" data-section="idx">Busca Indexada</button>
+      <button class="nav-btn" data-section="hash">Busca HashMap</button>
+      <button class="nav-btn" data-section="catalog">Catálogo</button>
+      <button class="nav-btn" data-section="about">Sobre</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section id="homeSection" class="section">
+      <h2>Bem-vindo ao GameService</h2>
+      <p>GameService demonstra e compara três métodos de busca sobre um dataset local de jogos (5.000 registros):</p>
+      <ul>
+        <li><strong>Busca Sequencial:</strong> Percorre cada registro; útil para comparar tempo linear.</li>
+        <li><strong>Busca Indexada:</strong> Usa um índice ordenado e busca binária para acelerar pesquisas por título.
+        </li>
+        <li><strong>Busca HashMap:</strong> Usa uma tabela de dispersão para correspondência exata de chaves.</li>
+      </ul>
+      <h3>Como usar</h3>
+      <p>Use a navegação no topo para ir à busca desejada; cada seção tem seu painel próprio com filtros, busca e área
+        de resultados.</p>
+    </section>
+
+    <section id="seqSection" class="section" style="display:none;">
+      <h2>Busca Sequencial</h2>
+      <div class="section-desc" id="seqSection_desc">
+        <div class="section-desc">
+          <p>A Busca Sequencial percorre cada registro do dataset, verificando um a um se o título corresponde ao termo
+            informado. Use este modo para entender o comportamento de uma pesquisa linear.</p>
+          <ul>
+            <li><strong>Simples:</strong> Percorre a lista inteira.</li>
+            <li><strong>Linear:</strong> Quanto mais registros, maior o tempo.</li>
+            <li><strong>Completa:</strong> Encontra todos os resultados compatíveis.</li>
+          </ul>
+          <h3>Como usar</h3>
+          <p>Digite o nome do jogo no campo abaixo e clique em “Buscar (Sequencial)”. Você também pode ativar
+            “Correspondência exata” para retornar apenas títulos idênticos.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="field"><label>Nome do jogo:</label><input id="seq_searchInput" placeholder="ex: Counter-Strike" />
+        </div>
+        <div class="field"><label><input type="checkbox" id="seq_exactMatch" /> Correspondência exata</label></div>
+        <div class="field"><label>Plataforma: <select id="seq_platformFilter">
+              <option value="">Todas</option>
+            </select></label></div>
+        <div class="field"><label>Gênero: <select id="seq_genreFilter">
+              <option value="">Todos</option>
+            </select></label></div>
+        <div class="field"><button id="seq_btnSearch">Buscar (Sequencial)</button> <button
+            id="seq_btnBench">Benchmark</button></div>
+        <div id="seq_timing" class="timing"></div>
+        <div id="seq_stats" class="stats"></div>
+        <div id="seq_log" class="log"></div>
+        <div id="seq_cards" class="grid cardsGrid"></div>
+        <table id="seq_table" class="resultsTable">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Gênero</th>
+              <th>Plataforma</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="idxSection" class="section" style="display:none;">
+      <h2>Busca Indexada</h2>
+      <div class="section-desc" id="idxSection_desc">
+        <div class="section-desc">
+          <p>A Busca Indexada utiliza um índice ordenado e busca binária para localizar títulos mais rapidamente.</p>
+          <ul>
+            <li><strong>Rápida:</strong> Usa busca binária no índice.</li>
+            <li><strong>Filtrável:</strong> Suporta plataforma e gênero.</li>
+            <li><strong>Eficiente:</strong> Ideal para buscas grandes.</li>
+          </ul>
+          <h3>Como usar</h3>
+          <p>Digite o nome do jogo e clique em “Buscar (Indexada)”. A busca retornará resultados rapidamente usando o
+            índice.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="field"><label>Nome do jogo:</label><input id="idx_searchInput" placeholder="ex: Counter-Strike" />
+        </div>
+        <div class="field"><label><input type="checkbox" id="idx_exactMatch" /> Correspondência exata</label></div>
+        <div class="field"><label>Plataforma: <select id="idx_platformFilter">
+              <option value="">Todas</option>
+            </select></label></div>
+        <div class="field"><label>Gênero: <select id="idx_genreFilter">
+              <option value="">Todos</option>
+            </select></label></div>
+        <div class="field"><button id="idx_btnSearch">Buscar (Indexada)</button> <button
+            id="idx_btnBench">Benchmark</button></div>
+        <div id="idx_timing" class="timing"></div>
+        <div id="idx_stats" class="stats"></div>
+        <div id="idx_log" class="log"></div>
+        <div id="idx_cards" class="grid cardsGrid"></div>
+        <table id="idx_table" class="resultsTable">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Gênero</th>
+              <th>Plataforma</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="hashSection" class="section" style="display:none;">
+      <h2>Busca HashMap</h2>
+      <div class="section-desc" id="hashSection_desc">
+        <div class="section-desc">
+          <p>A Busca HashMap utiliza uma tabela de dispersão (hash) que permite localizar jogos instantaneamente quando
+            o título é conhecido.</p>
+          <ul>
+            <li><strong>Imediata:</strong> Acesso direto pela chave.</li>
+            <li><strong>Precisa:</strong> Ideal para nomes exatos.</li>
+            <li><strong>Poderosa:</strong> Muito veloz em datasets grandes.</li>
+          </ul>
+          <h3>Como usar</h3>
+          <p>Digite o título e clique em “Buscar (HashMap)”. Para melhores resultados, ative “Correspondência exata”.
+          </p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="field"><label>Nome do jogo:</label><input id="hash_searchInput" placeholder="ex: Counter-Strike" />
+        </div>
+        <div class="field"><label><input type="checkbox" id="hash_exactMatch" /> Correspondência exata</label></div>
+        <div class="field"><label>Plataforma: <select id="hash_platformFilter">
+              <option value="">Todas</option>
+            </select></label></div>
+        <div class="field"><label>Gênero: <select id="hash_genreFilter">
+              <option value="">Todos</option>
+            </select></label></div>
+        <div class="field"><button id="hash_btnSearch">Buscar (HashMap)</button> <button
+            id="hash_btnBench">Benchmark</button></div>
+        <div id="hash_timing" class="timing"></div>
+        <div id="hash_stats" class="stats"></div>
+        <div id="hash_log" class="log"></div>
+        <div id="hash_cards" class="grid cardsGrid"></div>
+        <table id="hash_table" class="resultsTable">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Gênero</th>
+              <th>Plataforma</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="catalogSection" class="section" style="display:none;">
+      <h2>Catálogo — Todos os jogos</h2>
+      <div class="section-desc" id="catalogSection_desc">
+        <div class="section-desc">
+          <p>Catálogo: aqui você encontrará todos os jogos do dataset (5.000 registros). Role a lista para relembrar
+            títulos que jogou na infância ou para descobrir novos favoritos.</p>
+          <ul>
+            <li><strong>Exploração:</strong> Veja todos os títulos da base.</li>
+            <li><strong>Lembranças:</strong> Role a lista para lembrar jogos da sua vida.</li>
+            <li><strong>Inspiração:</strong> Use o catálogo quando não lembrar um nome exato para buscar.</li>
+          </ul>
+          <h3>Como usar</h3>
+          <p>Clique em “Exibir todos os 5.000 jogos”. Role a lista para encontrar um título e então volte à aba de busca
+            para pesquisar detalhes.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div><button id="catalog_showAll">Exibir todos os 5.000 jogos</button> <button id="catalog_back">Voltar à
+            visualização</button></div>
+        <div id="catalog_container" class="catalogContainer"></div>
+      </div>
+    </section>
+
+    <section id="aboutSection" class="section" style="display:none;">
+      <h2>Sobre</h2>
+      <div class="section-desc" id="aboutSection_desc">
+        <div class="section-desc">
+          <p>GameService é uma aplicação educacional criada para demonstrar e comparar três algoritmos de busca
+            aplicados a um mesmo dataset de jogos.</p>
+          <ul>
+            <li><strong>Objetivo:</strong> Ensinar na prática como funcionam algoritmos de busca.</li>
+            <li><strong>Comparação:</strong> Visualizar diferenças de velocidade entre sequencial, indexada e hash.</li>
+            <li><strong>Catálogo:</strong> Facilitar a exploração dos dados.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>
